@@ -1,333 +1,196 @@
-🚀 Swag Labs Automation Testing Framework
+# 🚀 Swag Labs Manual and Automation Testing Framework
 
-📖 Overview
+**DEPI (Digital Egypt Pioneers Initiative) — Software Testing Track • Group ALX5_SWD6_G1 • Instructor: Ahmed Halim**
 
-This project is an End-to-End UI Automation Testing Framework built for the Swag Labs Demo Application.
+## 📖 Overview
 
-The framework follows automation testing best practices and uses the Page Object Model (POM) design pattern to ensure maintainability, scalability, and reusability.
+This project is an **End-to-End UI Automation Testing Framework** built for the [Swag Labs Demo Application (SauceDemo)](https://www.saucedemo.com/).
 
-🔧 Technologies Used
+The framework follows automation testing best practices and uses the **Page Object Model (POM)** design pattern to ensure maintainability, scalability, and reusability — covering the **Login, Inventory, Cart, and Checkout** shopper journeys with **Java 26 / Selenium WebDriver / TestNG / Maven**.
 
-☕ Java
+📊 **Manual testing baseline:** 261 manual test cases executed (180 Passed / 75 Failed / 6 Blocked) and 59 logged defects — all documented in `Swag Labs Manual test cases & Bug reports.xlsx` (also kept under `Source code/manual-testing/`). 🔗 Requirements, user stories, and defect links are maintained in `requirements-gathering.pdf` and the workbook.
 
-🌐 Selenium WebDriver
+## 🔧 Technologies Used
 
-🧪 TestNG
+| Technology | Version |
+|---|---|
+| ☕ Java | 26 |
+| 🌐 Selenium WebDriver | 4.51.0 |
+| 🧪 TestNG | 7.12.0 |
+| 📦 Maven | Latest |
+| 📊 Allure Reporting (`allure-testng`) | 2.35.3 |
+| 🚗 ChromeDriver provisioning | Selenium Manager (built into Selenium 4.51) |
+| 🌐 Google Chrome | Latest stable |
 
-📦 Maven
+## 🧪 Covered Test Scenarios
 
-📊 Allure Reporting
+### 🔐 Login Module
 
-📑 Data Providers
+- ✅ Successful Login
+- ✅ Invalid Login Validation
+- ✅ Empty Credentials Validation
+- ✅ Locked User Validation
+- ✅ Error Message Verification
 
-⏳ Explicit Waits
+### 📦 Inventory Module
 
-✨ Project Features
+- ✅ Products Display Verification
+- ✅ Products Count Validation
+- ✅ Product Sorting Validation
+- ✅ Product Details Navigation
+- ✅ Add Product To Cart
+- ✅ Remove Product From Cart
+- ✅ Cart Badge Validation
+- ✅ Sidebar Navigation
+- ✅ Footer Validation
+- ✅ Multi-User Validation
 
-🔐 Login Module
+### 🛒 Cart Module
 
-✅ Successful Login
+- ✅ Add Product To Cart
+- ✅ Remove Product To Cart
+- ✅ Continue Shopping
+- ✅ Checkout Navigation
+- ✅ Cart Persistence Validation
 
-✅ Invalid Login Validation
+### 💳 Checkout Module
 
-✅ Empty Credentials Validation
+- ✅ Checkout Overview Validation
+- ✅ Customer Information Validation
+- ✅ Required Fields Validation
+- ✅ Successful Checkout Flow
+- ✅ Order Completion Validation
 
-✅ Locked User Validation
+## ✨ Framework Benefits
 
-✅ Error Message Verification
+- ✅ Better Maintainability
+- ✅ Better Readability
+- ✅ Reusable Components
+- ✅ Reduced Code Duplication
+- ✅ Easier Test Maintenance
 
-📦 Inventory Module
+## 🏗️ Project Structure
 
-✅ Products Display Verification
+```
+Source code/
+├── manual-testing/
+│   └── 📄 Swag Labs Manual test cases & Bug reports.xlsx
+├── pom.xml
+├── src/
+│   ├── main/
+│   │   └── java/
+│   │       ├── 📄 BasePage.java             # Shared page behaviour + explicit waits
+│   │       ├── 📄 LoginPage.java
+│   │       ├── 📄 InventoryPage.java
+│   │       ├── 📄 CartPage.java
+│   │       ├── 📄 CheckoutPage.java
+│   │       └── utils/
+│   │           ├── 📄 ConfigReader.java     # Reads config.properties
+│   │           ├── 📄 DriverFactory.java    # Chrome options + driver creation
+│   │           ├── 📄 GeneralAssertions.java# Reusable assertion helpers
+│   │           ├── 📄 WaitUtils.java        # Reusable explicit-wait helpers
+│   │           ├── 📄 ScreenshotUtils.java  # Failure screenshot capture
+│   │           └── 📄 TestConstants.java    # Shared constants / expected values
+│   └── test/
+│       ├── java/
+│       │   ├── 📄 BaseTest.java             # Driver lifecycle, page wiring, login helpers
+│       │   ├── 📄 LoggedInBaseTest.java     # Logs in before each test (Inventory/Cart/Checkout)
+│       │   ├── 📄 LoginTest.java
+│       │   ├── 📄 InventoryTest.java
+│       │   ├── 📄 CartTest.java
+│       │   ├── 📄 CheckoutTest.java
+│       │   └── dataProviders/
+│       │       ├── 📄 LoginDataProvider.java
+│       │       └── 📄 InventoryDataProvider.java
+│       └── resources/
+│           └── 📄 config.properties         # Base URL + demo accounts
+```
 
-✅ Products Count Validation
+**Base classes:** `BaseTest` owns the WebDriver lifecycle (create via `DriverFactory`, screenshot on failure, quit) and wires the page objects; `LoggedInBaseTest` extends it and signs in with the valid demo user before every test, so module tests start from an authenticated session.
 
-✅ Product Sorting Validation
+## 🧰 Utilities
 
-✅ Product Details Navigation
+### 🚗 DriverFactory
 
-✅ Add Product To Cart
+Creates the Chrome driver with password-manager/leak-detection suppression options and a maximized window; driver binary resolution is handled by Selenium Manager.
 
-✅ Remove Product From Cart
+### ⏳ WaitUtils
 
-✅ Cart Badge Validation
+Reusable explicit-wait methods:
 
-✅ Sidebar Navigation
+- `waitForVisibility()`
+- `waitForVisibilityQuickly()`
+- `waitForClickable()`
+- `waitForPresence()`
 
-✅ Footer Validation
+### 🧮 GeneralAssertions
 
-✅ Multi-User Validation
+Reusable assertion helpers: URL equality/containment checks, amount comparison with a tolerance delta, and sorted-order verification for product lists.
 
-🛒 Cart Module
+### 📸 ScreenshotUtils
 
-✅ Add Product To Cart
+Captures screenshots on failure for debugging and reporting.
 
-✅ Remove Product From Cart
+### ⚙️ ConfigReader
 
-✅ Continue Shopping
+Reads application configuration from `config.properties` (base URL and demo accounts, including the locked-out user).
 
-✅ Checkout Navigation
-
-✅ Cart Persistence Validation
-
-💳 Checkout Module
-
-✅ Checkout Overview Validation
-
-✅ Customer Information Validation
-
-✅ Required Fields Validation
-
-✅ Successful Checkout Flow
-
-✅ Order Completion Validation
-
-🏗️ Project Structure
-
-📁 src
- 
-│
- 
-├── 📁 main
- 
-│
- 
-│ └── 📁 java
- 
-│
- 
-│ ├── 📄 BasePage.java
- 
-│
- 
-│ ├── 📄 LoginPage.java
- 
-│
- 
-│ ├── 📄 InventoryPage.java
- 
-│
- 
-│ ├── 📄 CartPage.java
- 
-│
- 
-│ ├── 📄 CheckoutPage.java
- 
-│
- 
-│ └── 📁 utils
- 
-│
- 
-│ ├── 📄 ConfigReader.java
- 
-│
- 
-│ ├── 📄 WaitUtils.java
- 
-│
- 
-│ ├── 📄 ScreenshotUtils.java
- 
-│
- 
-│ └── 📄 TestConstants.java
- 
-│
- 
-├── 📁 test
- 
-│
- 
-│ └── 📁 java
- 
-│
- 
-│ ├── 📄 BaseTest.java
- 
-│
- 
-│ ├── 📄 LoginTest.java
- 
-│
- 
-│ ├── 📄 InventoryTest.java
- 
-│
- 
-│ ├── 📄 CartTest.java
- 
-│
- 
-│ ├── 📄 CheckoutTest.java
- 
-│
- 
-│ └── 📁 dataProviders
- 
-│
- 
-│ ├── 📄 LoginDataProvider.java
- 
-│
- 
-│ └── 📄 InventoryDataProvider.java
- 
-│
- 
-└── 📁 resources
- 
-│
- 
-├── 📄 config.properties
- 
-│
- 
-└── 📄 testng.xml
-
-Benefits
-
-✅ Better Maintainability
-
-✅ Better Readability
-
-✅ Reusable Components
-
-✅ Reduced Code Duplication
-
-✅ Easier Test Maintenance
-
-🧰 Utilities
-
-⏳ WaitUtils
-
-Reusable Explicit Wait methods:
-
-waitForVisibility()
-
-waitForClickable()
-
-waitForUrlContains()
-
-📸 ScreenshotUtils
-
-Used to capture screenshots for debugging and reporting.
-
-⚙️ ConfigReader
-
-Reads application configuration from:
-
-config.properties
-
-📋 TestConstants
+### 📋 TestConstants
 
 Stores reusable test data and expected values.
 
-📊 Reporting
+## 📊 Reporting
 
-📈 Allure Reports
+Generate and open the Allure report:
 
-Generate Allure Report:
-
+```bash
 allure serve allure-results
+```
 
-Generate Static Report:
+Generate a static report:
 
+```bash
 allure generate allure-results --clean -o allure-report
+```
 
-▶️ Running Tests
+Maven Surefire output is also produced on every run as baseline evidence.
 
-Run all tests:
+## ▶️ Running Tests
 
+Prerequisites: **JDK 26**, **Maven 3.9+**, **Google Chrome** (ChromeDriver is resolved automatically by Selenium Manager).
+
+```bash
+cd "Source code"
+
+# Run all tests (every *Test class via the Surefire TestNG provider)
 mvn clean test
 
-Run test suite:
+# Run a single test class
+mvn -Dtest=CheckoutTest test
 
-testng.xml
+# Compile only — verifies the framework builds cleanly
+mvn -q -DskipTests test-compile
+```
 
-🧪 Covered Test Scenarios
+## 👥 Team Members
 
-🔐 Login Testing
+| Member | Area |
+|---|---|
+| 👨‍💻 **Omnia Ahmed Mohamed** (Team Leader) | Coordination, framework, reporting, Inventory |
+| 👨‍💻 **Mohamed Ali Abdelrahman** | Login |
+| 👨‍💻 **Eman Abd Elhady Hassan** | Cart |
+| 👨‍💻 **Reham Hesham Roshdy Mohamed** | Inventory — footer |
+| 👨‍💻 **Mai Ramadan Mahmoud Ahmed** | Checkout |
 
-Successful Login
+## 📦 Deliverables
 
-Invalid Login
-
-Empty Username
-
-Empty Password
-
-Locked User Login
-
-📦 Inventory Testing
-
-Product Listing
-
-Product Sorting
-
-Product Details Navigation
-
-Cart Badge Validation
-
-Sidebar Functionality
-
-Footer Validation
-
-🛒 Cart Testing
-
-Add Product
-
-Remove Product
-
-Continue Shopping
-
-Checkout Navigation
-
-Cart Persistence
-
-💳 Checkout Testing
-
-Checkout Overview Validation
-
-Customer Information Validation
-
-Required Field Validation
-
-Order Completion Validation
-
-📸 Screenshots
-
-📊 Allure Report
-
-Add Allure Report Screenshot Here
-
-✅ Test Execution
-
-Add Test Execution Screenshot Here
-
-🛠️ Technologies
-
-Technology	Version
-
-Java	21+
-
-Selenium WebDriver	4.x
-
-TestNG	7.x
-
-Maven	Latest
-
-Allure	Latest
-
-👥 Team Members
-
-👨‍💻 Mohamed Ali 
-
-👨‍💻 Omnia Ahmed
-
-👨‍💻 Eman Abd elhady
-
-👨‍💻 Reham Hesham
-
-👨‍💻 Mai Ramadan
+| Deliverable | File |
+|---|---|
+| Project proposal | `Project Proposal ALX5_SWD6_G1.pdf` |
+| Requirements gathering | `requirements-gathering.pdf` |
+| System analysis & design | `System Analysis & Design.pdf` |
+| Test Plan | `Test Plan - Swag Labs Automation Framework.pdf` |
+| Manual test cases & bug reports workbook | `Swag Labs Manual test cases & Bug reports.xlsx` |
+| Test Summary Report | `Swag Labs Test Summary Report.pdf` |
+| Infographic | `DEPI_UI_Testing_Infographic.png` / `.pptx` |
+| Automation framework | `Source code/` |
