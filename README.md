@@ -2,9 +2,11 @@
 
 **DEPI (Digital Egypt Pioneers Initiative) — Software Testing Track • Group ALX5_SWD6_G1 • Instructor: Ahmed Halim**
 
+![DEPI UI Testing Infographic — one-page visual overview of the Swag Labs UI testing process](DEPI_UI_Testing_Infographic.png)
+
 ## 📖 Overview
 
-This project is an **End-to-End UI Automation Testing Framework** built for the [Swag Labs Demo Application (SauceDemo)](https://www.saucedemo.com/).
+This project is an **End-to-End Manual and UI Automation Testing Framework** built for the [Swag Labs Demo Application (SauceDemo)](https://www.saucedemo.com/).
 
 The framework follows automation testing best practices and uses the **Page Object Model (POM)** design pattern to ensure maintainability, scalability, and reusability — covering the **Login, Inventory, Cart, and Checkout** shopper journeys with **Java 26 / Selenium WebDriver / TestNG / Maven**.
 
@@ -60,6 +62,8 @@ The framework follows automation testing best practices and uses the **Page Obje
 - ✅ Required Fields Validation
 - ✅ Successful Checkout Flow
 - ✅ Order Completion Validation
+
+> The detailed manual test cases and their outcomes live in the workbook — this README never duplicates individual case identifiers.
 
 ## ✨ Framework Benefits
 
@@ -176,8 +180,10 @@ mvn -q -DskipTests test-compile
 
 | Member | Area |
 |---|---|
-| 👨‍💻 **Omnia Ahmed Mohamed** (Team Leader) | Coordination, framework, reporting, Inventory |
+| 👨‍💻 **Omnia Ahmed Mohamed**  |
+Inventory |
 | 👨‍💻 **Mohamed Ali Abdelrahman** | Login |
 | 👨‍💻 **Eman Abd Elhady Hassan** | Cart |
 | 👨‍💻 **Reham Hesham Roshdy Mohamed** | Inventory — footer |
 | 👨‍💻 **Mai Ramadan Mahmoud Ahmed** | Checkout |
+
