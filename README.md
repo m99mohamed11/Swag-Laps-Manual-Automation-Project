@@ -180,9 +180,9 @@ mvn -q -DskipTests test-compile
 
 | Member | Area |
 |---|---|
-| 👨‍💻 **Omnia Ahmed Mohamed**|Inventory |
-| 👨‍💻 **Mohamed Ali Abdelrahman** | Login |
-| 👨‍💻 **Eman Abd Elhady Hassan** | Cart |
-| 👨‍💻 **Reham Hesham Roshdy Mohamed** | Inventory — footer |
-| 👨‍💻 **Mai Ramadan Mahmoud Ahmed** | Checkout |
+| 👨‍💻 **Omnia Ahmed**|Inventory |
+| 👨‍💻 **Mohamed Ali** | Login |
+| 👨‍💻 **Eman Abd Elhady** | Cart |
+| 👨‍💻 **Reham Hesham** | Inventory — footer |
+| 👨‍💻 **Mai Ramadan** | Checkout |
 
