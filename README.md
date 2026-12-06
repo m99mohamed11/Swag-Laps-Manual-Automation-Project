@@ -182,7 +182,7 @@ mvn -q -DskipTests test-compile
 |---|---|
 | 👨‍💻 **Omnia Ahmed**|Inventory |
 | 👨‍💻 **Mohamed Ali** | Login |
-| 👨‍💻 **Eman Abd Elhady** | Cart |
-| 👨‍💻 **Reham Hesham** | Inventory — footer |
+| 👨‍💻 **EmanAbdElhady** | Cart |
+| 👨‍💻 **RehamHesham** | Inventory — footer |
 | 👨‍💻 **Mai Ramadan** | Checkout |
 
