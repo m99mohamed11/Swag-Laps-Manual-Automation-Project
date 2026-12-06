@@ -2,8 +2,6 @@
 
 **DEPI (Digital Egypt Pioneers Initiative) — Software Testing Track • Group ALX5_SWD6_G1 • Instructor: Ahmed Halim**
 
-![DEPI UI Testing Infographic — one-page visual overview of the Swag Labs UI testing process](DEPI_UI_Testing_Infographic.png)
-
 ## 📖 Overview
 
 This project is an **End-to-End Manual and UI Automation Testing Framework** built for the [Swag Labs Demo Application (SauceDemo)](https://www.saucedemo.com/).
