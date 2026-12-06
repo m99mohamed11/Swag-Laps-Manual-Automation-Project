@@ -181,16 +181,3 @@ mvn -q -DskipTests test-compile
 | 👨‍💻 **Eman Abd Elhady Hassan** | Cart |
 | 👨‍💻 **Reham Hesham Roshdy Mohamed** | Inventory — footer |
 | 👨‍💻 **Mai Ramadan Mahmoud Ahmed** | Checkout |
-
-## 📦 Deliverables
-
-| Deliverable | File |
-|---|---|
-| Project proposal | `Project Proposal ALX5_SWD6_G1.pdf` |
-| Requirements gathering | `requirements-gathering.pdf` |
-| System analysis & design | `System Analysis & Design.pdf` |
-| Test Plan | `Test Plan - Swag Labs Automation Framework.pdf` |
-| Manual test cases & bug reports workbook | `Swag Labs Manual test cases & Bug reports.xlsx` |
-| Test Summary Report | `Swag Labs Test Summary Report.pdf` |
-| Infographic | `DEPI_UI_Testing_Infographic.png` / `.pptx` |
-| Automation framework | `Source code/` |
